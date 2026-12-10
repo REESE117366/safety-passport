@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>安全护照 Safety Passport — XR 安全技能训练</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="start-screen">
+    <div class="start-card">
+      <h1>安全护照</h1>
+      <p class="subtitle">Safety Passport · XR 安全技能发展系统</p>
+      <p class="desc">面向香港建筑业流动工人的沉浸式安全训练原型<br>以悬空式竹棚架为核心场景 · 动态幽灵指导 · 微凭证记录</p>
+      <div class="level-select">
+        <label>选择训练班次</label>
+        <div class="level-btns">
+          <button class="level-btn active" data-level="basic">基础班</button>
+          <button class="level-btn" data-level="standard">标准班</button>
+          <button class="level-btn" data-level="advanced">高难度班</button>
+        </div>
+      </div>
+      <div class="lang-select">
+        <label>语言 / Language</label>
+        <select id="lang-select">
+          <option value="zh-Hant">繁體中文</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="en">English</option>
+          <option value="tl">Tagalog</option>
+          <option value="ne">नेपाली (Nepali)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+        </select>
+      </div>
+      <button id="btn-start" class="primary-btn">开始训练</button>
+      <p class="note">原型定位为法定训练的补充工具，不构成上岗资格证明</p>
+    </div>
+  </div>
+  <div id="app" class="hidden">
+    <canvas id="c"></canvas>
+    <div id="hud">
+      <div class="hud-top">
+        <div class="hud-left">
+          <span id="module-name">模块 1：登棚前检查</span>
+          <span id="level-badge">基础班</span>
+        </div>
+        <div class="hud-right">
+          <span id="timer">00:00</span>
+          <button id="btn-passport" title="打开护照钱包">🪪</button>
+          <button id="btn-help" title="帮助">?</button>
+        </div>
+      </div>
+      <div class="hud-bottom">
+        <div id="prompt-box" class="prompt-box hidden">
+          <span id="prompt-text"></span>
+        </div>
+        <div class="score-bar">
+          <div class="score-item">
+            <span class="label">综合得分</span>
+            <span id="score-value">--</span>
+          </div>
+          <div class="score-item">
+            <span class="label">自主度</span>
+            <span id="autonomy-value">--</span>
+          </div>
+          <div class="score-item">
+            <span class="label">任务</span>
+            <span id="task-progress">0/0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="task-panel">
+      <h3 id="task-title">当前任务</h3>
+      <p id="task-desc">观察环境，找出安全隐患并点击标记。</p>
+      <ul id="task-checklist"></ul>
+    </div>
+    <div id="feedback" class="feedback hidden"></div>
+    <div id="passport-modal" class="modal hidden">
+      <div class="modal-content passport-content">
+        <div class="modal-header">
+          <h2>安全护照钱包</h2>
+          <button class="close-btn" id="close-passport">×</button>
+        </div>
+        <div id="credential-list"></div>
+        <div class="passport-actions">
+          <button id="btn-export" class="secondary-btn">导出 JSON</button>
+          <button id="btn-verify" class="secondary-btn">验证凭证</button>
+        </div>
+      </div>
+    </div>
+    <div id="result-modal" class="modal hidden">
+      <div class="modal-content result-content">
+        <h2>训练结算</h2>
+        <div id="result-summary"></div>
+        <div id="result-dims"></div>
+        <div id="result-autonomy"></div>
+        <div class="result-actions">
+          <button id="btn-issue" class="primary-btn">签发微凭证</button>
+          <button id="btn-retry" class="secondary-btn">重新训练</button>
+          <button id="btn-next-module" class="secondary-btn">下一模块</button>
+        </div>
+      </div>
+    </div>
+    <div id="help-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>操作说明</h2>
+          <button class="close-btn" id="close-help">×</button>
+        </div>
+        <ul class="help-list">
+          <li><strong>鼠标拖拽</strong>：旋转视角</li>
+          <li><strong>滚轮</strong>：缩放</li>
+          <li><strong>左键点击</strong>：选择物体 / 标记隐患</li>
+          <li><strong>键盘 WASD / 方向键</strong>：移动视角（桌面模式）</li>
+          <li><strong>动态幽灵指导</strong>：正确作答后提示会逐渐减弱并消失</li>
+          <li><strong>自主度</strong>：无提示条件下正确完成的比例</li>
+        </ul>
+        <p class="note">本原型支持 WebXR。若使用兼容头显，可进入沉浸模式。</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
